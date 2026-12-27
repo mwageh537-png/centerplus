@@ -6,7 +6,7 @@
   <title>CenterPlus - نظام متابعة وتحفيز الطلاب</title>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 
@@ -23,42 +23,43 @@
       <button class="nav-item" data-view="quick-points"><i class="fa-solid fa-bolt"></i> النقاط السريعة</button>
       <button class="nav-item" data-view="rewards"><i class="fa-solid fa-gift"></i> المكافآت والمتجر</button>
       <button class="nav-item" data-view="wheel"><i class="fa-solid fa-dharmachakra"></i> عجلة الحظ</button>
+      <button class="nav-item" data-view="logs"><i class="fa-solid fa-clock-rotate-left"></i> سجل العمليات</button>
       <button class="nav-item" data-view="reports"><i class="fa-solid fa-chart-pie"></i> التقارير</button>
       <button class="nav-item" data-view="rules"><i class="fa-solid fa-sliders"></i> نظام النقاط</button>
       <button class="nav-item" data-view="profile"><i class="fa-solid fa-user-astronaut"></i> ملفي الشخصي</button>
     </nav>
     <div class="sidebar-footer">
       <div class="avatar">أ</div>
-      <div><strong>محمود وجيه </strong><small>مدرس</small></div>
+      <div><strong>محمود وجيه</strong><small>مدرس</small></div>
     </div>
   </aside>
   <div class="sidebar-backdrop" id="sidebar-backdrop" onclick="toggleSidebar(false)"></div>
 
   <main class="main-content">
-    <header class="topbar">
+    <header class="topbar" id="topbar">
       <div class="topbar-title">
         <button class="icon-btn menu-btn" onclick="toggleSidebar()"><i class="fa-solid fa-bars"></i></button>
-        <div>
+        <div class="title-text">
           <h1 id="page-title">لوحة التحكم</h1>
           <p class="subtitle" id="page-sub">ملخص سريع عن أداء طلابك اليوم</p>
         </div>
       </div>
       <div class="top-actions">
-        <button class="btn btn-live" onclick="openLive()"><i class="fa-solid fa-bolt"></i> حصة مباشرة</button>
+        <button class="btn btn-live" onclick="openLive()"><i class="fa-solid fa-bolt"></i> <span>حصة مباشرة</span></button>
         <button class="icon-btn" title="كود QR" onclick="openQR()"><i class="fa-solid fa-qrcode"></i></button>
         <button class="icon-btn" title="تصدير نسخة احتياطية" onclick="exportData()"><i class="fa-solid fa-download"></i></button>
         <button class="icon-btn" title="استيراد نسخة" onclick="document.getElementById('import-file').click()"><i class="fa-solid fa-upload"></i></button>
         <input type="file" id="import-file" accept=".json" hidden onchange="importData(event)">
         <button class="icon-btn" id="sound-btn" title="الصوت" onclick="toggleSound()"><i class="fa-solid fa-volume-high"></i></button>
         <button class="icon-btn" id="theme-btn" title="الوضع الليلي/النهاري" onclick="toggleTheme()"><i class="fa-solid fa-sun"></i></button>
-        <button class="btn btn-primary" onclick="openAddStudentModal()"><i class="fa-solid fa-user-plus"></i> طالب جديد</button>
+        <button class="btn btn-primary" onclick="openAddStudentModal()"><i class="fa-solid fa-user-plus"></i> <span>طالب جديد</span></button>
       </div>
     </header>
 
     <!-- Dashboard -->
     <section id="view-dashboard" class="view active">
       <div class="stats-grid">
-        <div class="stat-card green"><div class="stat-icon"><i class="fa-solid fa-users"></i></div><div><span>عدد الطلاب</span><h3 id="stat-total">0</h3></div></div>
+        <div class="stat-card green"><div class="stat-icon"><i class="fa-solid fa-users"></i></div><div><span>عدد الطلاب النشطين</span><h3 id="stat-total">0</h3></div></div>
         <div class="stat-card blue"><div class="stat-icon"><i class="fa-solid fa-star"></i></div><div><span>متوسط النقاط</span><h3 id="stat-avg">0</h3></div></div>
         <div class="stat-card purple"><div class="stat-icon"><i class="fa-solid fa-chart-line"></i></div><div><span>إنجاز الواجبات</span><h3 id="stat-completion">0%</h3></div></div>
         <div class="stat-card orange"><div class="stat-icon"><i class="fa-solid fa-crown"></i></div><div><span>المتصدر حالياً</span><h3 id="stat-top">-</h3></div></div>
@@ -81,6 +82,7 @@
     <!-- Students -->
     <section id="view-students" class="view">
       <div class="card">
+        <div class="students-summary" id="students-summary"></div>
         <div class="table-controls">
           <div class="search-box"><i class="fa-solid fa-magnifying-glass"></i><input id="student-search" placeholder="ابحث عن طالب بالاسم..." oninput="renderStudents()"></div>
           <div class="filter-btns" id="group-filters">
@@ -89,6 +91,7 @@
             <button onclick="filterGroup(2, this)">المجموعة 2</button>
             <button onclick="filterGroup(3, this)">المجموعة 3</button>
             <button onclick="filterGroup(4, this)">المجموعة 4</button>
+            <button class="archived-btn" onclick="filterGroup('archived', this)"><i class="fa-solid fa-box-archive"></i> المؤرشفين</button>
           </div>
         </div>
         <div class="table-wrap">
@@ -123,6 +126,7 @@
           <button class="q-btn blue" onclick="bulkPoints(10,'تميز وتفاعل')">+10 تميز</button>
           <button class="q-btn red" onclick="bulkPoints(-5,'عدم حل الواجب')">-5 عدم حل واجب</button>
           <button class="q-btn yellow" onclick="bulkPoints(5,'سلوك إيجابي')">+5 سلوك</button>
+          <button class="q-btn purple" onclick="openAddHwModal()"><i class="fa-solid fa-book"></i> + واجب جديد لمجموعة</button>
         </div>
         <div class="table-wrap">
           <table class="data-table">
@@ -177,6 +181,25 @@
           <button class="wheel-center" id="spin-btn" onclick="spinWheel()">لف!</button>
         </div>
         <div id="wheel-result" class="wheel-result">اختر طالباً واضغط «لف» لجمع بونص عشوائي 🎁</div>
+      </div>
+    </section>
+
+    <!-- Logs -->
+    <section id="view-logs" class="view">
+      <div class="card">
+        <div class="card-head">
+          <h3>📜 سجل العمليات (التاريخ والسبب)</h3>
+          <div class="shop-balance">
+            <span>فلترة بالطالب:</span>
+            <select id="log-filter-student" onchange="renderLogs()"></select>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>الوقت والتاريخ</th><th>الطالب</th><th>التغيير</th><th>السبب</th></tr></thead>
+            <tbody id="logs-tbody"></tbody>
+          </table>
+        </div>
       </div>
     </section>
 
@@ -235,6 +258,24 @@
   </div>
 </div>
 
+<!-- Add Homework Modal -->
+<div id="hw-modal" class="modal hidden">
+  <div class="modal-content">
+    <h3>➕ إضافة واجب جديد لمجموعة</h3>
+    <p class="muted" style="font-size:12.5px">هيزيد العدد الكلي للواجبات لكل طلاب المجموعة بمقدار 1 (مثال: 9/10 تبقى 9/11)</p>
+    <select id="hw-group">
+      <option value="1">المجموعة 1</option>
+      <option value="2">المجموعة 2</option>
+      <option value="3">المجموعة 3</option>
+      <option value="4">المجموعة 4</option>
+    </select>
+    <div class="modal-actions">
+      <button class="btn btn-primary" onclick="addGroupHomework()">زيادة العدد الكلي</button>
+      <button class="btn btn-secondary" onclick="closeAddHwModal()">إلغاء</button>
+    </div>
+  </div>
+</div>
+
 <!-- QR Modal -->
 <div id="qr-modal" class="modal hidden">
   <div class="modal-content">
@@ -282,6 +323,6 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<script src="app.js"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>

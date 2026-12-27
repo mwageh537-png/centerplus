@@ -2,8 +2,9 @@
 const $  = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const uid = () => Date.now() + Math.floor(Math.random() * 1000);
+const fmtTime = (ts) => new Date(ts).toLocaleString('ar-EG');
 
-/* ================= Default State ================= */
+/* ================= Default State (25 Students) ================= */
 const DEFAULT_STATE = {
   theme: 'dark',
   soundOn: true,
@@ -12,14 +13,38 @@ const DEFAULT_STATE = {
   activeWheelStudent: 1,
   activeProfileId: 1,
   students: [
-    { id: 1, name: "محمود وجيه", group: 1, points: 185, hwDone: 9, hwTotal: 10, sumDone: 8, sumTotal: 10, streak: 5, purchases: [] },
-    { id: 2, name: "آدم حسن", group: 1, points: 172, hwDone: 8, hwTotal: 10, sumDone: 7, sumTotal: 10, streak: 3, purchases: [] },
-    { id: 3, name: "محمد علي", group: 1, points: 160, hwDone: 7, hwTotal: 10, sumDone: 8, sumTotal: 10, streak: 2, purchases: [] },
-    { id: 4, name: "عمر أشرف", group: 2, points: 151, hwDone: 9, hwTotal: 10, sumDone: 6, sumTotal: 10, streak: 4, purchases: [] },
-    { id: 5, name: "زياد مصطفى", group: 2, points: 145, hwDone: 6, hwTotal: 10, sumDone: 7, sumTotal: 10, streak: 1, purchases: [] },
-    { id: 6, name: "كريم حاتم", group: 3, points: 138, hwDone: 8, hwTotal: 10, sumDone: 5, sumTotal: 10, streak: 2, purchases: [] },
-    { id: 7, name: "سيف أحمد", group: 4, points: 132, hwDone: 6, hwTotal: 10, sumDone: 6, sumTotal: 10, streak: 1, purchases: [] },
-    { id: 8, name: "عبدالله محمود", group: 1, points: 128, hwDone: 5, hwTotal: 10, sumDone: 6, sumTotal: 10, streak: 1, purchases: [] }
+    // المجموعة 1 (6 طلاب)
+    { id: 1,  name: "محمود وجيه",       group: 1, points: 185, hwDone: 9, hwTotal: 10, sumDone: 8, sumTotal: 10, streak: 5, archived: false, purchases: [] },
+    { id: 2,  name: "أدم حسن",       group: 1, points: 172, hwDone: 8, hwTotal: 10, sumDone: 7, sumTotal: 10, streak: 3, archived: false, purchases: [] },
+    { id: 3,  name: "محمد علي",        group: 1, points: 160, hwDone: 7, hwTotal: 10, sumDone: 8, sumTotal: 10, streak: 2, archived: false, purchases: [] },
+    { id: 4,  name: "عبدالله محمود",   group: 1, points: 155, hwDone: 8, hwTotal: 10, sumDone: 6, sumTotal: 10, streak: 4, archived: false, purchases: [] },
+    { id: 5,  name: "مروان طارق",      group: 1, points: 140, hwDone: 6, hwTotal: 10, sumDone: 6, sumTotal: 10, streak: 2, archived: false, purchases: [] },
+    { id: 6,  name: "حمزة أشرف",       group: 1, points: 118, hwDone: 5, hwTotal: 10, sumDone: 5, sumTotal: 10, streak: 1, archived: false, purchases: [] },
+
+    // المجموعة 2 (6 طلاب)
+    { id: 7,  name: "عمر أشرف",        group: 2, points: 178, hwDone: 9, hwTotal: 10, sumDone: 6, sumTotal: 10, streak: 4, archived: false, purchases: [] },
+    { id: 8,  name: "زياد مصطفى",      group: 2, points: 165, hwDone: 7, hwTotal: 10, sumDone: 7, sumTotal: 10, streak: 3, archived: false, purchases: [] },
+    { id: 9,  name: "كريم حاتم",       group: 2, points: 152, hwDone: 8, hwTotal: 10, sumDone: 5, sumTotal: 10, streak: 2, archived: false, purchases: [] },
+    { id: 10, name: "طه إبراهيم",      group: 2, points: 134, hwDone: 6, hwTotal: 10, sumDone: 6, sumTotal: 10, streak: 2, archived: false, purchases: [] },
+    { id: 11, name: "أنس سامي",        group: 2, points: 110, hwDone: 5, hwTotal: 10, sumDone: 4, sumTotal: 10, streak: 1, archived: false, purchases: [] },
+    { id: 12, name: "يحيى شريف",       group: 2, points: 95,  hwDone: 4, hwTotal: 10, sumDone: 4, sumTotal: 10, streak: 1, archived: false, purchases: [] },
+
+    // المجموعة 3 (6 طلاب)
+    { id: 13, name: "محمود عبدالرحمن", group: 3, points: 190, hwDone: 10, hwTotal: 10, sumDone: 9, sumTotal: 10, streak: 6, archived: false, purchases: [] },
+    { id: 14, name: "مصطفى حسين",      group: 3, points: 168, hwDone: 8, hwTotal: 10, sumDone: 7, sumTotal: 10, streak: 3, archived: false, purchases: [] },
+    { id: 15, name: "آدم وليد",        group: 3, points: 148, hwDone: 7, hwTotal: 10, sumDone: 6, sumTotal: 10, streak: 2, archived: false, purchases: [] },
+    { id: 16, name: "سيف أحمد",        group: 3, points: 130, hwDone: 6, hwTotal: 10, sumDone: 6, sumTotal: 10, streak: 1, archived: false, purchases: [] },
+    { id: 17, name: "رامي ياسر",       group: 3, points: 105, hwDone: 5, hwTotal: 10, sumDone: 5, sumTotal: 10, streak: 1, archived: false, purchases: [] },
+    { id: 18, name: "معاذ صلاح",       group: 3, points: 88,  hwDone: 4, hwTotal: 10, sumDone: 3, sumTotal: 10, streak: 0, archived: false, purchases: [] },
+
+    // المجموعة 4 (7 طلاب)
+    { id: 19, name: "خالد منصور",      group: 4, points: 175, hwDone: 9, hwTotal: 10, sumDone: 8, sumTotal: 10, streak: 4, archived: false, purchases: [] },
+    { id: 20, name: "إسلام عادل",      group: 4, points: 162, hwDone: 8, hwTotal: 10, sumDone: 7, sumTotal: 10, streak: 3, archived: false, purchases: [] },
+    { id: 21, name: "فارس عمرو",       group: 4, points: 144, hwDone: 7, hwTotal: 10, sumDone: 6, sumTotal: 10, streak: 2, archived: false, purchases: [] },
+    { id: 22, name: "بلال نبيل",       group: 4, points: 125, hwDone: 6, hwTotal: 10, sumDone: 5, sumTotal: 10, streak: 2, archived: false, purchases: [] },
+    { id: 23, name: "سليم رضا",        group: 4, points: 102, hwDone: 5, hwTotal: 10, sumDone: 4, sumTotal: 10, streak: 1, archived: false, purchases: [] },
+    { id: 24, name: "نوح هاني",        group: 4, points: 84,  hwDone: 4, hwTotal: 10, sumDone: 4, sumTotal: 10, streak: 1, archived: false, purchases: [] },
+    { id: 25, name: "زين مجدي",        group: 4, points: 70,  hwDone: 3, hwTotal: 10, sumDone: 3, sumTotal: 10, streak: 0, archived: false, purchases: [] }
   ],
   rules: [
     { reason: "حل الواجب", points: 5 },
@@ -37,10 +62,11 @@ const DEFAULT_STATE = {
     { id: 'ask', name: 'حق الاستعانة بالمدرس', cost: 150, icon: '❓', desc: 'سؤال مباشر إضافي' },
     { id: 'snack', name: 'حلاوة الحصة', cost: 100, icon: '🍬', desc: 'هدية صغيرة' },
     { id: 'sticker', name: 'ستيكر تحفيزي', cost: 50, icon: '⭐', desc: 'ملصق نجاح' }
-  ]
+  ],
+  logs: []
 };
 
-const STORAGE_KEY = 'centerplus_v3';
+const STORAGE_KEY = 'centerplus_v7';
 const WHEEL_SEGMENTS = [
   { label: '+5', pts: 5, color: '#22c55e' },
   { label: '+10', pts: 10, color: '#3b82f6' },
@@ -62,7 +88,8 @@ function loadState() {
     return {
       ...JSON.parse(JSON.stringify(DEFAULT_STATE)),
       ...parsed,
-      rewards: { ...DEFAULT_STATE.rewards, ...(parsed.rewards || {}) }
+      rewards: { ...DEFAULT_STATE.rewards, ...(parsed.rewards || {}) },
+      logs: Array.isArray(parsed.logs) ? parsed.logs : []
     };
   } catch (e) {
     return JSON.parse(JSON.stringify(DEFAULT_STATE));
@@ -168,7 +195,7 @@ function showToast(msg, withUndo = false) {
   $('#toast-undo').style.display = withUndo ? 'inline-block' : 'none';
   t.classList.add('show');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => t.classList.remove('show'), withUndo ? 4500 : 2200);
+  toastTimer = setTimeout(() => t.classList.remove('show'), withUndo ? 4500 : 2600);
 }
 function hideToast() { $('#toast').classList.remove('show'); }
 function snapshot() { undoSnapshot = JSON.parse(JSON.stringify(state.students)); }
@@ -184,11 +211,12 @@ function undoLast() {
 /* ================= Navigation ================= */
 const NAV_META = {
   dashboard: ['لوحة التحكم', 'ملخص سريع عن أداء طلابك اليوم'],
-  students: ['الطلاب', 'إدارة الطلاب والمجموعات'],
+  students: ['الطلاب', 'إدارة الطلاب والمجموعات والأرشفة'],
   leaderboard: ['لوحة الشرف', 'ترتيب الطلاب والمتصدرين'],
   'quick-points': ['النقاط السريعة', 'إضافة نقاط جماعية أو فردية بسرعة'],
   rewards: ['المكافآت والمتجر', 'المكافآت الشهرية واستبدال النقاط'],
   wheel: ['عجلة الحظ', 'بونص عشوائي للطلاب'],
+  logs: ['سجل العمليات', 'كل التعديلات والنقاط بالتاريخ والسبب'],
   reports: ['التقارير', 'إحصائيات ونسب الإنجاز'],
   rules: ['نظام النقاط', 'تعديل قواعد النقاط'],
   profile: ['ملفي الشخصي', 'بطاقة الطالب وإحصائياته']
@@ -212,8 +240,14 @@ function toggleSidebar(force) {
 }
 
 /* ================= Helpers ================= */
+function activeStudents() {
+  return state.students.filter(s => !s.archived);
+}
+function archivedStudents() {
+  return state.students.filter(s => s.archived);
+}
 function sortedStudents() {
-  return [...state.students].sort((a, b) => b.points - a.points);
+  return [...activeStudents()].sort((a, b) => b.points - a.points);
 }
 function getTopId() {
   const s = sortedStudents();
@@ -222,42 +256,156 @@ function getTopId() {
 function getBadges(s, rank) {
   const b = [];
   if (s.streak >= 3) b.push({ icon: '🔥', label: '3 أيام متتالية' });
-  if (s.hwDone >= 8) b.push({ icon: '👑', label: 'ملك الواجبات' });
+  if (s.hwDone >= Math.max(1, s.hwTotal - 2)) b.push({ icon: '👑', label: 'ملك الواجبات' });
   if (s.sumDone >= 8) b.push({ icon: '🎯', label: 'دقة التلخيص' });
   if (s.points >= 150) b.push({ icon: '⚡', label: 'طاقة عالية' });
   if (rank <= 3) b.push({ icon: '🏆', label: 'منصة التتويج' });
   if ((s.purchases || []).length > 0) b.push({ icon: '🛍️', label: 'مشتري ذكي' });
+  if (s.archived) b.push({ icon: '📦', label: 'مؤرشف' });
   return b;
 }
 
-/* ================= Point Mutation ================= */
+/* ================= Point Mutation + Log + Clamp at 0 ================= */
 function addPoints(id, delta, reason = '') {
   const s = state.students.find(x => x.id === id);
   if (!s) return;
+
   const oldTop = getTopId();
   snapshot();
-  s.points = Math.max(0, s.points + delta);
+
+  let actualDelta = delta;
+  let extraMsg = '';
+
+  if (delta < 0) {
+    const before = s.points;
+    const absReq = Math.abs(delta);
+    if (before <= 0) {
+      undoSnapshot = null;
+      showToast(`رصيد ${s.name} صفر بالفعل، لم يتم خصم شيء`);
+      playNegative();
+      return;
+    }
+    if (absReq > before) {
+      actualDelta = -before;
+      const unapplied = absReq - before;
+      extraMsg = ` (معاه ${before} بس، اتخصم ${before} من ${absReq} — فيه ${unapplied} مش محسوبين)`;
+      s.points = 0;
+    } else {
+      s.points = before + delta;
+    }
+  } else {
+    s.points += delta;
+  }
+
+  state.logs.unshift({
+    id: uid(),
+    studentId: s.id,
+    studentName: s.name,
+    requested: delta,
+    actual: actualDelta,
+    reason: reason || (delta >= 0 ? 'إضافة نقاط' : 'خصم نقاط'),
+    time: Date.now()
+  });
+  state.logs = state.logs.slice(0, 300);
+
   saveState();
+
   const newTop = getTopId();
   if (delta > 0) playPositive();
   else if (delta < 0) playNegative();
+
   if (oldTop && newTop && oldTop !== newTop) {
     const ns = state.students.find(x => x.id === newTop);
     confettiBurst({ particleCount: 130, spread: 100 });
-    showToast(`👑 المتصدر الجديد: ${ns?.name || ''}`, true);
+    showToast(`👑 المتصدر الجديد: ${ns?.name || ''}${extraMsg}`, true);
   } else {
-    showToast(`${delta > 0 ? '+' : ''}${delta} لـ ${s.name}${reason ? ' • ' + reason : ''}`, true);
+    showToast(`${actualDelta > 0 ? '+' : ''}${actualDelta} لـ ${s.name}${reason ? ' • ' + reason : ''}${extraMsg}`, true);
   }
+  renderAll();
+}
+
+/* ================= Archive / Restore ================= */
+function archiveStudent(id) {
+  const s = state.students.find(x => x.id === id);
+  if (!s) return;
+  s.archived = true;
+  saveState();
+  showToast(`📦 تم أرشفة ${s.name} (بياناته محفوظة)`);
+  renderAll();
+}
+function restoreStudent(id) {
+  const s = state.students.find(x => x.id === id);
+  if (!s) return;
+  s.archived = false;
+  saveState();
+  showToast(`♻️ تم استرجاع ${s.name} بنقاطه السابقة`);
+  renderAll();
+}
+
+/* ================= Homework: Add New (+Total) & Submit (+Done) ================= */
+function openAddHwModal() { $('#hw-modal').classList.remove('hidden'); }
+function closeAddHwModal() { $('#hw-modal').classList.add('hidden'); }
+
+// 1) إضافة واجب جديد لمجموعة كاملة (يزيد الإجمالي: 9/10 -> 9/11)
+function addGroupHomework() {
+  const group = Number($('#hw-group').value);
+  const targets = state.students.filter(s => s.group === group && !s.archived);
+  if (!targets.length) {
+    closeAddHwModal();
+    return showToast('لا يوجد طلاب نشطون في هذه المجموعة');
+  }
+  snapshot();
+  targets.forEach(s => { s.hwTotal += 1; });
+  saveState();
+  closeAddHwModal();
+  const sample = targets[0];
+  showToast(`📚 تم إضافة واجب جديد للمجموعة ${group} (مثال: ${sample.name} بقى ${sample.hwDone}/${sample.hwTotal})`, true);
+  renderAll();
+}
+
+// 2) إضافة واجب جديد لطالب واحد (يزيد الإجمالي: 9/10 -> 9/11)
+function addHomeworkToStudent(id) {
+  const s = state.students.find(x => x.id === id);
+  if (!s) return;
+  snapshot();
+  s.hwTotal += 1;
+  saveState();
+  showToast(`📚 تمت إضافة واجب جديد لـ ${s.name} (${s.hwDone}/${s.hwTotal})`, true);
+  renderAll();
+}
+
+// 3) تسليم واجب من الطالب (يزيد المنجز: 9/11 -> 10/11)
+function markHomeworkDone(id) {
+  const s = state.students.find(x => x.id === id);
+  if (!s) return;
+  if (s.hwDone >= s.hwTotal) {
+    return showToast('الطالب مخلص كل الواجبات الحالية، لو فيه واجب جديد اضغط ➕ واجب الأول');
+  }
+  snapshot();
+  s.hwDone += 1;
+  state.logs.unshift({
+    id: uid(),
+    studentId: s.id,
+    studentName: s.name,
+    requested: 0,
+    actual: 0,
+    reason: `تسليم واجب (${s.hwDone}/${s.hwTotal})`,
+    time: Date.now()
+  });
+  saveState();
+  playPositive();
+  showToast(`✅ ${s.name} سلّم الواجب (${s.hwDone}/${s.hwTotal})`, true);
   renderAll();
 }
 
 /* ================= Render: Dashboard ================= */
 function renderDashboard() {
+  const active = activeStudents();
   const sorted = sortedStudents();
-  const total = state.students.length;
-  const avg = total ? Math.round(state.students.reduce((a, b) => a + b.points, 0) / total) : 0;
+  const total = active.length;
+  const avg = total ? Math.round(active.reduce((a, b) => a + b.points, 0) / total) : 0;
   const hwAvg = total
-    ? Math.round(state.students.reduce((a, b) => a + (b.hwTotal ? b.hwDone / b.hwTotal : 0), 0) / total * 100)
+    ? Math.round(active.reduce((a, b) => a + (b.hwTotal ? b.hwDone / b.hwTotal : 0), 0) / total * 100)
     : 0;
 
   animateNum($('#stat-total'), total);
@@ -274,11 +422,11 @@ function renderDashboard() {
       <div class="name">${s.name}</div>
       <span class="points-badge">${s.points} نقطة</span>
     </div>
-  `).join('');
+  `).join('') || `<div class="muted">لا يوجد طلاب نشطون</div>`;
 
   const colors = ['#3b82f6', '#22c55e', '#f59e0b', '#8b5cf6'];
   const avgs = [1, 2, 3, 4].map(g => {
-    const gs = state.students.filter(s => s.group === g);
+    const gs = active.filter(s => s.group === g);
     return gs.length ? Math.round(gs.reduce((a, b) => a + b.points, 0) / gs.length) : 0;
   });
   const maxAvg = Math.max(...avgs, 1);
@@ -296,24 +444,26 @@ function renderDashboard() {
 function renderInsight(sorted, avg) {
   const box = $('#insight-card');
   if (!box) return;
+  const active = activeStudents();
+  if (!active.length) { box.innerHTML = ''; return; }
+
   let msg = '', icon = '🧠', actionBtn = '';
-  if (sorted.length) {
-    const top = sorted[0];
-    const low = [...state.students].sort((a, b) => a.points - b.points)[0];
-    if (top && top.points > avg * 1.5) {
-      msg = `الطالب <b>${top.name}</b> متصدر بفارق كبير (${top.points} نقطة). ممكن تمنحه تحفيز إضافي؟`;
-      actionBtn = `<button class="btn btn-primary" onclick="addPoints(${top.id},5,'تحفيز المتصدر')">+5 تحفيز</button>`;
-    } else if (low && low.points < avg * 0.6) {
-      msg = `الطالب <b>${low.name}</b> نقاطه أقل من المتوسط. تقترح نبعتله تحفيز سريع؟`;
-      actionBtn = `<button class="btn btn-primary" onclick="addPoints(${low.id},5,'تحفيز المتراجع')">+5 تحفيز</button>`;
-    } else {
-      msg = `متوسط نقاط الفصل <b>${avg}</b> نقطة. استمر في المتابعة!`;
-    }
+  const top = sorted[0];
+  const low = [...active].sort((a, b) => a.points - b.points)[0];
+
+  if (top && top.points > avg * 1.5) {
+    msg = `الطالب <b>${top.name}</b> متصدر بفارق كبير (${top.points} نقطة). ممكن تمنحه تحفيز إضافي؟`;
+    actionBtn = `<button class="btn btn-primary" onclick="addPoints(${top.id},5,'تحفيز المتصدر')">+5 تحفيز</button>`;
+  } else if (low && low.points < avg * 0.6) {
+    msg = `الطالب <b>${low.name}</b> نقاطه أقل من المتوسط. تقترح نبعتله تحفيز سريع؟`;
+    actionBtn = `<button class="btn btn-primary" onclick="addPoints(${low.id},5,'تحفيز المتراجع')">+5 تحفيز</button>`;
+  } else {
+    msg = `متوسط نقاط الفصل <b>${avg}</b> نقطة. استمر في المتابعة!`;
   }
   box.innerHTML = `<div class="insight-icon">${icon}</div><div>${msg}</div>${actionBtn}`;
 }
 
-/* ================= Render: Students ================= */
+/* ================= Render: Students + Summary + Archive ================= */
 function filterGroup(g, btn) {
   currentGroupFilter = g;
   $$('#group-filters button').forEach(b => b.classList.remove('active'));
@@ -321,16 +471,51 @@ function filterGroup(g, btn) {
   renderStudents();
 }
 function renderStudents() {
+  const summary = $('#students-summary');
+  if (summary) {
+    const activeCount = activeStudents().length;
+    const archivedCount = archivedStudents().length;
+    const groupsCount = new Set(activeStudents().map(s => s.group)).size;
+    summary.innerHTML = `
+      <span>👥 ${activeCount} طالب نشط</span>
+      <span class="dot">•</span>
+      <span>📚 ${groupsCount} مجموعات</span>
+      <span class="dot">•</span>
+      <span>📦 ${archivedCount} مؤرشفين</span>
+    `;
+  }
+
   const q = ($('#student-search')?.value || '').trim();
   const tbody = $('#students-tbody');
   if (!tbody) return;
 
-  let filtered = state.students.filter(s =>
-    (currentGroupFilter === 'all' || s.group === currentGroupFilter) &&
-    s.name.includes(q)
-  );
-  filtered.sort((a, b) => b.points - a.points);
+  let filtered = state.students.filter(s => {
+    if (currentGroupFilter === 'archived') {
+      return s.archived && s.name.includes(q);
+    }
+    const groupOk = currentGroupFilter === 'all' || s.group === currentGroupFilter;
+    return !s.archived && groupOk && s.name.includes(q);
+  });
 
+  if (currentGroupFilter === 'archived') {
+    filtered.sort((a, b) => b.points - a.points);
+    tbody.innerHTML = filtered.map((s) => `
+      <tr>
+        <td>-</td>
+        <td><strong>${s.name}</strong></td>
+        <td>المجموعة ${s.group}</td>
+        <td><span class="points-badge">${s.points}</span></td>
+        <td>${s.hwDone}/${s.hwTotal}</td>
+        <td>
+          <button class="mini-btn restore" onclick="restoreStudent(${s.id})"><i class="fa-solid fa-rotate-right"></i> استرجاع</button>
+          <button class="mini-btn" onclick="viewStudentProfile(${s.id})">تفاصيل</button>
+        </td>
+      </tr>
+    `).join('') || `<tr><td colspan="6">لا يوجد طلاب مؤرشفين</td></tr>`;
+    return;
+  }
+
+  filtered.sort((a, b) => b.points - a.points);
   tbody.innerHTML = filtered.map((s, idx) => `
     <tr>
       <td>${idx + 1}</td>
@@ -341,8 +526,10 @@ function renderStudents() {
       <td>
         <button class="mini-btn plus" onclick="addPoints(${s.id},5,'سريع')">+5</button>
         <button class="mini-btn minus" onclick="addPoints(${s.id},-5,'سريع')">-5</button>
+        <button class="mini-btn" title="إضافة واجب جديد (يزيد الإجمالي)" onclick="addHomeworkToStudent(${s.id})">➕ واجب</button>
+        <button class="mini-btn plus" title="تسليم واجب (يزيد المنجز)" onclick="markHomeworkDone(${s.id})">✅ تسليم</button>
         <button class="mini-btn" onclick="viewStudentProfile(${s.id})">تفاصيل</button>
-        <button class="mini-btn" onclick="openCert(${s.id})">شهادة</button>
+        <button class="mini-btn archive" title="أرشفة" onclick="archiveStudent(${s.id})"><i class="fa-solid fa-box-archive"></i></button>
       </td>
     </tr>
   `).join('') || `<tr><td colspan="6">لا يوجد طلاب مطابقون</td></tr>`;
@@ -392,7 +579,8 @@ function renderLeaderboard() {
 function renderQuickPoints() {
   const tbody = $('#quick-points-tbody');
   if (!tbody) return;
-  tbody.innerHTML = state.students.map(s => `
+  const active = activeStudents();
+  tbody.innerHTML = active.map(s => `
     <tr>
       <td><input type="checkbox" class="student-check" value="${s.id}"></td>
       <td>${s.name}</td>
@@ -404,7 +592,7 @@ function renderQuickPoints() {
         <button class="mini-btn minus" onclick="addPoints(${s.id},-5,'سريع')">-5</button>
       </td>
     </tr>
-  `).join('');
+  `).join('') || `<tr><td colspan="6">لا يوجد طلاب نشطون</td></tr>`;
 }
 function toggleAllChecks(cb) {
   $$('.student-check').forEach(c => c.checked = cb.checked);
@@ -417,7 +605,7 @@ function bulkPoints(val, reason) {
       addPoints(id, val, reason);
     });
   } else {
-    state.students.forEach(s => addPoints(s.id, val, reason));
+    activeStudents().forEach(s => addPoints(s.id, val, reason));
   }
 }
 function applySelectedPoints() {
@@ -441,16 +629,23 @@ function renderRewards() {
       <div class="reward-box"><h4>🥉 الثالث</h4><h2>${sorted[2]?.name || '-'}</h2><span class="points-badge">${state.rewards.third} نقطة</span></div>
     `;
   }
+  const active = activeStudents();
   const sel = $('#shop-student');
   if (sel) {
-    sel.innerHTML = state.students.map(s => `<option value="${s.id}">${s.name}</option>`).join('');
+    sel.innerHTML = active.map(s => `<option value="${s.id}">${s.name}</option>`).join('');
+    if (!active.some(s => s.id === state.activeShopStudent) && active[0]) {
+      state.activeShopStudent = active[0].id;
+    }
     sel.value = state.activeShopStudent;
   }
+  const badge = $('#shop-balance-badge');
+  const activeStudent = state.students.find(s => s.id === state.activeShopStudent);
+  if (badge) badge.innerText = `${activeStudent?.points || 0} نقطة`;
+
   const grid = $('#shop-grid');
   if (grid) {
-    const active = state.students.find(s => s.id === state.activeShopStudent);
     grid.innerHTML = state.shop.map(item => {
-      const can = active && active.points >= item.cost;
+      const can = activeStudent && activeStudent.points >= item.cost;
       return `
         <div class="shop-item">
           <div class="icon">${item.icon}</div>
@@ -478,6 +673,15 @@ function buyItem(itemId) {
   const code = 'CP-' + Math.random().toString(36).slice(2, 8).toUpperCase();
   s.purchases = s.purchases || [];
   s.purchases.push({ name: item.name, cost: item.cost, code, date: new Date().toLocaleDateString('ar-EG') });
+  state.logs.unshift({
+    id: uid(),
+    studentId: s.id,
+    studentName: s.name,
+    requested: -item.cost,
+    actual: -item.cost,
+    reason: `شراء من المتجر: ${item.name} (${code})`,
+    time: Date.now()
+  });
   saveState();
   confettiBurst({ particleCount: 80 });
   showToast(`🎉 تم الشراء! كودك: ${code}`);
@@ -523,7 +727,7 @@ function setWheelStudent(id) {
 function spinWheel() {
   if (spinning) return;
   const s = state.students.find(x => x.id === state.activeWheelStudent);
-  if (!s) return showToast('اختر طالباً أولاً');
+  if (!s || s.archived) return showToast('اختر طالباً نشطاً أولاً');
   spinning = true;
   $('#spin-btn').disabled = true;
 
@@ -549,11 +753,42 @@ function spinWheel() {
   }, 4200);
 }
 
+/* ================= Render: Logs ================= */
+function renderLogs() {
+  const sel = $('#log-filter-student');
+  if (sel) {
+    const cur = sel.value || 'all';
+    sel.innerHTML = `<option value="all">كل الطلاب</option>` +
+      state.students.map(s => `<option value="${s.id}">${s.name}${s.archived ? ' (مؤرشف)' : ''}</option>`).join('');
+    sel.value = cur;
+  }
+  const tbody = $('#logs-tbody');
+  if (!tbody) return;
+  const filterId = sel?.value || 'all';
+  const list = state.logs.filter(l => filterId === 'all' || l.studentId === Number(filterId));
+
+  tbody.innerHTML = list.slice(0, 100).map(l => {
+    const isPos = l.actual >= 0;
+    const badge = l.requested === 0
+      ? `<span class="points-badge">واجب</span>`
+      : `<span class="points-badge ${isPos ? '' : 'neg'}">${isPos ? '+' : ''}${l.actual}${l.actual !== l.requested ? ` (طُلب ${l.requested})` : ''}</span>`;
+    return `
+      <tr>
+        <td style="font-size:12px;color:var(--muted)">${fmtTime(l.time)}</td>
+        <td><strong>${l.studentName}</strong></td>
+        <td>${badge}</td>
+        <td>${l.reason}</td>
+      </tr>
+    `;
+  }).join('') || `<tr><td colspan="4">لا توجد عمليات مسجلة بعد</td></tr>`;
+}
+
 /* ================= Render: Reports ================= */
 function renderReports() {
-  const total = state.students.length || 1;
-  const hw = Math.round(state.students.reduce((a, b) => a + (b.hwTotal ? b.hwDone / b.hwTotal : 0), 0) / total * 100);
-  const sum = Math.round(state.students.reduce((a, b) => a + (b.sumTotal ? b.sumDone / b.sumTotal : 0), 0) / total * 100);
+  const active = activeStudents();
+  const total = active.length || 1;
+  const hw = Math.round(active.reduce((a, b) => a + (b.hwTotal ? b.hwDone / b.hwTotal : 0), 0) / total * 100);
+  const sum = Math.round(active.reduce((a, b) => a + (b.sumTotal ? b.sumDone / b.sumTotal : 0), 0) / total * 100);
 
   const hwEl = $('#circle-hw');
   if (hwEl) { hwEl.style.setProperty('--p', hw); hwEl.querySelector('span').innerText = hw + '%'; }
@@ -563,7 +798,7 @@ function renderReports() {
   const canvas = $('#groupsChart');
   if (canvas && window.Chart) {
     const avgs = [1, 2, 3, 4].map(g => {
-      const gs = state.students.filter(s => s.group === g);
+      const gs = active.filter(s => s.group === g);
       return gs.length ? Math.round(gs.reduce((a, b) => a + b.points, 0) / gs.length) : 0;
     });
     if (groupsChart) groupsChart.destroy();
@@ -625,19 +860,21 @@ function viewStudentProfile(id) {
   goView('profile');
 }
 function renderProfile() {
-  const s = state.students.find(x => x.id === state.activeProfileId) || state.students[0];
+  const s = state.students.find(x => x.id === state.activeProfileId) || activeStudents()[0] || state.students[0];
   if (!s) return;
   const sorted = sortedStudents();
   const rank = sorted.findIndex(x => x.id === s.id) + 1;
-  const badges = getBadges(s, rank);
+  const badges = getBadges(s, rank || 99);
+  const studentLogs = state.logs.filter(l => l.studentId === s.id).slice(0, 8);
+
   const el = $('#student-profile-view');
   if (!el) return;
   el.innerHTML = `
     <div class="profile-head">
       <div class="profile-avatar">${s.name[0]}</div>
       <div>
-        <h2>${s.name}</h2>
-        <p class="muted">المجموعة ${s.group} • الترتيب #${rank}</p>
+        <h2>${s.name} ${s.archived ? '<span class="badge">📦 مؤرشف</span>' : ''}</h2>
+        <p class="muted">المجموعة ${s.group} ${s.archived ? '' : '• الترتيب #' + rank}</p>
         <div class="badges-row">${badges.map(b => `<span class="badge">${b.icon} ${b.label}</span>`).join('')}</div>
       </div>
     </div>
@@ -648,11 +885,33 @@ function renderProfile() {
       <div class="stat-card orange"><div><span>أيام متتالية</span><h3>${s.streak} 🔥</h3></div></div>
     </div>
     <div class="profile-actions">
-      <button class="btn btn-primary" onclick="addPoints(${s.id},5,'تحفيز من الملف')">+5 نقطة</button>
+      ${s.archived
+        ? `<button class="btn btn-primary" onclick="restoreStudent(${s.id});renderProfile()">♻️ استرجاع الطالب</button>`
+        : `
+          <button class="btn btn-primary" onclick="addPoints(${s.id},5,'تحفيز من الملف')">+5 نقطة</button>
+          <button class="btn btn-secondary" onclick="addHomeworkToStudent(${s.id});renderProfile()">➕ واجب جديد</button>
+          <button class="btn btn-secondary" onclick="markHomeworkDone(${s.id});renderProfile()">✅ تسليم واجب</button>
+          <button class="btn btn-secondary" onclick="archiveStudent(${s.id});renderProfile()">📦 أرشفة</button>
+        `}
       <button class="btn btn-secondary" onclick="openCert(${s.id})"><i class="fa-solid fa-certificate"></i> شهادة تكريم</button>
       <button class="btn btn-secondary" onclick="openWhatsApp(${s.id})"><i class="fa-brands fa-whatsapp"></i> تقرير واتساب</button>
     </div>
     <div class="radar-box"><canvas id="radarChart"></canvas></div>
+    <h4 class="sub-title">📜 آخر عمليات الطالب</h4>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>الوقت</th><th>التغيير</th><th>السبب</th></tr></thead>
+        <tbody>
+          ${studentLogs.length ? studentLogs.map(l => `
+            <tr>
+              <td style="font-size:12px;color:var(--muted)">${fmtTime(l.time)}</td>
+              <td><span class="points-badge ${l.actual >= 0 ? '' : 'neg'}">${l.requested === 0 ? 'واجب' : (l.actual > 0 ? '+' : '') + l.actual}</span></td>
+              <td>${l.reason}</td>
+            </tr>
+          `).join('') : `<tr><td colspan="3">لا توجد عمليات بعد</td></tr>`}
+        </tbody>
+      </table>
+    </div>
   `;
   const canvas = $('#radarChart');
   if (canvas && window.Chart) {
@@ -678,13 +937,7 @@ function renderProfile() {
       options: {
         responsive: true,
         maintainAspectRatio: false,
-        scales: {
-          r: {
-            beginAtZero: true,
-            max: 100,
-            ticks: { stepSize: 20, backdropColor: 'transparent' }
-          }
-        }
+        scales: { r: { beginAtZero: true, max: 100, ticks: { stepSize: 20, backdropColor: 'transparent' } } }
       }
     });
   }
@@ -700,7 +953,7 @@ function addStudent() {
   state.students.push({
     id: uid(), name, group, points: 0,
     hwDone: 0, hwTotal: 10, sumDone: 0, sumTotal: 10,
-    streak: 0, purchases: []
+    streak: 0, archived: false, purchases: []
   });
   $('#new-student-name').value = '';
   closeAddStudentModal();
@@ -713,14 +966,14 @@ function addStudent() {
 function openQR() {
   const sel = $('#qr-student');
   if (sel) {
-    sel.innerHTML = state.students.map(s => `<option value="${s.id}">${s.name}</option>`).join('');
+    sel.innerHTML = activeStudents().map(s => `<option value="${s.id}">${s.name}</option>`).join('');
   }
   $('#qr-modal').classList.remove('hidden');
   setQRTarget(sel ? sel.value : '');
 }
 function closeQR() { $('#qr-modal').classList.add('hidden'); }
 function setQRTarget(id) {
-  const s = state.students.find(x => x.id === Number(id)) || state.students[0];
+  const s = state.students.find(x => x.id === Number(id)) || activeStudents()[0];
   if (!s) return;
   const box = $('#qr-box');
   box.innerHTML = '';
@@ -735,9 +988,7 @@ function setQRTarget(id) {
 }
 
 /* ================= Certificate ================= */
-let certStudentId = null;
 function openCert(id) {
-  certStudentId = id;
   const s = state.students.find(x => x.id === id);
   if (!s) return;
   const sorted = sortedStudents();
@@ -750,7 +1001,7 @@ function openCert(id) {
         <h2>شهادة تكريم</h2>
         <p>تشهد إدارة CenterPlus بأن الطالب</p>
         <h1>${s.name}</h1>
-        <p>قد حصل على المركز <b>#${rank}</b> برصيد <b>${s.points}</b> نقطة</p>
+        <p>قد حصل على المركز <b>#${rank || '-'}</b> برصيد <b>${s.points}</b> نقطة</p>
         <p>نظراً لتميزه والتزامه، نتمنى له مزيداً من التوفيق.</p>
         <div class="cert-date">${new Date().toLocaleDateString('ar-EG')}</div>
         <div class="cert-sign">إدارة المركز</div>
@@ -771,7 +1022,7 @@ function openWhatsApp(id) {
   const rank = sorted.findIndex(x => x.id === id) + 1;
   const msg = encodeURIComponent(
     `📊 تقرير الطالب: ${s.name}\n` +
-    `🏆 الترتيب: #${rank}\n` +
+    `🏆 الترتيب: #${rank || '-'}\n` +
     `⭐ النقاط: ${s.points}\n` +
     `📚 الواجبات: ${s.hwDone}/${s.hwTotal}\n` +
     `📝 التلخيص: ${s.sumDone}/${s.sumTotal}\n` +
@@ -830,7 +1081,7 @@ function setLiveGroup(v) { liveGroup = v; renderLive(); }
 function renderLive() {
   const grid = $('#live-grid');
   if (!grid) return;
-  const list = state.students.filter(s => liveGroup === 'all' || s.group === Number(liveGroup));
+  const list = activeStudents().filter(s => liveGroup === 'all' || s.group === Number(liveGroup));
   grid.innerHTML = list.map(s => `
     <div class="live-card" id="live-card-${s.id}">
       <div class="live-avatar">${s.name[0]}</div>
@@ -842,7 +1093,7 @@ function renderLive() {
         <button onclick="liveAdd(${s.id},-5)">-5</button>
       </div>
     </div>
-  `).join('') || `<div class="muted">لا يوجد طلاب في هذه المجموعة</div>`;
+  `).join('') || `<div class="muted">لا يوجد طلاب نشطون في هذه المجموعة</div>`;
 }
 function liveAdd(id, delta) {
   addPoints(id, delta, 'حصة مباشرة');
@@ -880,9 +1131,14 @@ function renderAll() {
   buildWheel();
   const ws = $('#wheel-student');
   if (ws) {
-    ws.innerHTML = state.students.map(s => `<option value="${s.id}">${s.name}</option>`).join('');
+    const active = activeStudents();
+    ws.innerHTML = active.map(s => `<option value="${s.id}">${s.name}</option>`).join('');
+    if (!active.some(s => s.id === state.activeWheelStudent) && active[0]) {
+      state.activeWheelStudent = active[0].id;
+    }
     ws.value = state.activeWheelStudent;
   }
+  renderLogs();
   renderReports();
   renderRules();
   renderProfile();
