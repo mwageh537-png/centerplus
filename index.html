@@ -6,7 +6,7 @@
   <title>CenterPlus - نظام متابعة وتحفيز الطلاب</title>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 
@@ -19,6 +19,8 @@
     <nav class="nav-menu">
       <button class="nav-item active" data-view="dashboard"><i class="fa-solid fa-house"></i> الرئيسية</button>
       <button class="nav-item" data-view="students"><i class="fa-solid fa-users"></i> الطلاب</button>
+      <button class="nav-item" data-view="attendance"><i class="fa-solid fa-calendar-check"></i> الحضور والغياب</button>
+      <button class="nav-item" data-view="payments"><i class="fa-solid fa-wallet"></i> المدفوعات والاشتراكات</button>
       <button class="nav-item" data-view="leaderboard"><i class="fa-solid fa-trophy"></i> لوحة الشرف</button>
       <button class="nav-item" data-view="quick-points"><i class="fa-solid fa-bolt"></i> النقاط السريعة</button>
       <button class="nav-item" data-view="rewards"><i class="fa-solid fa-gift"></i> المكافآت والمتجر</button>
@@ -65,6 +67,9 @@
         <div class="stat-card orange"><div class="stat-icon"><i class="fa-solid fa-crown"></i></div><div><span>المتصدر حالياً</span><h3 id="stat-top">-</h3></div></div>
       </div>
 
+      <!-- Smart Alert #3 -->
+      <div id="absence-alert-card" class="alert-card hidden"></div>
+
       <div id="insight-card" class="insight-card"></div>
 
       <div class="two-cols">
@@ -100,6 +105,118 @@
             <tbody id="students-tbody"></tbody>
           </table>
         </div>
+      </div>
+    </section>
+
+    <!-- Attendance -->
+    <section id="view-attendance" class="view">
+      <div class="card">
+        <div class="card-head">
+          <h3>📅 تحضير حصة</h3>
+          <span class="hint" id="att-month-label">الشهر الحالي • 8 حصص</span>
+        </div>
+        <div class="form-row">
+          <label>رقم الحصة:
+            <select id="att-session-select" onchange="renderAttendance()">
+              <option value="1">الحصة 1</option>
+              <option value="2">الحصة 2</option>
+              <option value="3">الحصة 3</option>
+              <option value="4">الحصة 4</option>
+              <option value="5">الحصة 5</option>
+              <option value="6">الحصة 6</option>
+              <option value="7">الحصة 7</option>
+              <option value="8">الحصة 8</option>
+            </select>
+          </label>
+          <label>المجموعة:
+            <select id="att-group-select" onchange="renderAttendance()">
+              <option value="all">كل المجموعات</option>
+              <option value="1">المجموعة 1</option>
+              <option value="2">المجموعة 2</option>
+              <option value="3">المجموعة 3</option>
+              <option value="4">المجموعة 4</option>
+            </select>
+          </label>
+          <button class="btn btn-primary" onclick="markAllPresent()"><i class="fa-solid fa-check-double"></i> تحضير الكل حاضر</button>
+        </div>
+
+        <div class="table-wrap" style="margin-top:15px;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>الطالب</th>
+                <th>المجموعة</th>
+                <th>حالة الحصة المحددة</th>
+                <th>الحضور الكلي (8 حصص)</th>
+                <th>إجراء سريع</th>
+              </tr>
+            </thead>
+            <tbody id="attendance-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h3>🗂️ مصفوفة الحضور الشهرية (8 حصص)</h3></div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>الطالب</th>
+                <th>ح1</th><th>ح2</th><th>ح3</th><th>ح4</th>
+                <th>ح5</th><th>ح6</th><th>ح7</th><th>ح8</th>
+                <th>النسبة</th>
+              </tr>
+            </thead>
+            <tbody id="attendance-matrix-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Payments -->
+    <section id="view-payments" class="view">
+      <div class="stats-grid" id="payments-summary-cards"></div>
+
+      <div class="card">
+        <div class="card-head">
+          <h3>💳 اشتراكات الشهر</h3>
+          <div class="form-row" style="margin-top:0">
+            <label>قيمة الاشتراك الافتراضية: <input type="number" id="default-sub-input" style="width:90px"></label>
+            <button class="btn btn-secondary" onclick="saveDefaultSubscription()">حفظ</button>
+            <button class="btn btn-primary" onclick="openRolloverModal()"><i class="fa-solid fa-calendar-plus"></i> بدء شهر جديد / أرشفة</button>
+          </div>
+        </div>
+
+        <div class="filter-btns" id="payment-filters" style="margin-bottom:14px">
+          <button class="active" onclick="filterPayment('all', this)">الكل</button>
+          <button onclick="filterPayment('paid', this)">مدفوع ✅</button>
+          <button onclick="filterPayment('partial', this)">جزئي 🟠</button>
+          <button onclick="filterPayment('unpaid', this)">لم يدفع ❌</button>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>الطالب</th>
+                <th>المجموعة</th>
+                <th>المطلوب</th>
+                <th>المدفوع</th>
+                <th>المتبقي</th>
+                <th>الحالة</th>
+                <th>التاريخ / الطريقة</th>
+                <th>إجراءات</th>
+              </tr>
+            </thead>
+            <tbody id="payments-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card" id="archive-card">
+        <div class="card-head"><h3>📦 أرشيف الشهور السابقة</h3></div>
+        <div id="monthly-archives-list" class="muted">لا يوجد شهور مؤرشفة بعد.</div>
       </div>
     </section>
 
@@ -276,6 +393,53 @@
   </div>
 </div>
 
+<!-- Record Payment Modal -->
+<div id="payment-modal" class="modal hidden">
+  <div class="modal-content">
+    <h3>💳 تسجيل دفع</h3>
+    <p id="payment-student-label" class="muted" style="font-size:13px"></p>
+    <label style="font-size:13px">المطلوب: <input type="number" id="pay-due-input" style="width:100px"></label>
+    <label style="font-size:13px">المبلغ المدفوع: <input type="number" id="pay-amount-input" style="width:100px"></label>
+    <label style="font-size:13px">طريقة الدفع:
+      <select id="pay-method-input">
+        <option value="كاش">كاش</option>
+        <option value="فودافون كاش">فودافون كاش</option>
+        <option value="انستاباي">انستاباي</option>
+        <option value="تحويل بنكي">تحويل بنكي</option>
+      </select>
+    </label>
+    <input type="text" id="pay-note-input" placeholder="ملاحظة (اختياري)">
+    <div class="modal-actions">
+      <button class="btn btn-primary" onclick="savePayment()">حفظ الدفع</button>
+      <button class="btn btn-secondary" onclick="closePaymentModal()">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<!-- Receipt Modal -->
+<div id="receipt-modal" class="modal hidden">
+  <div id="receipt-print" class="cert-box"></div>
+  <div class="modal-actions no-print" style="margin-top:14px">
+    <button class="btn btn-primary" onclick="printReceipt()"><i class="fa-solid fa-print"></i> طباعة الإيصال</button>
+    <button class="btn btn-secondary" onclick="closeReceipt()">إغلاق</button>
+  </div>
+</div>
+
+<!-- Rollover Modal (#5) -->
+<div id="rollover-modal" class="modal hidden">
+  <div class="modal-content">
+    <h3>📦 بدء شهر جديد وأرشفة الحالي</h3>
+    <p class="muted" style="font-size:13px">سيتم أرشفة حضور ومدفوعات شهر <b id="rollover-current-label"></b> في الأرشيف، وفتح شهر جديد بـ 8 حصص فاضية وكل الطلاب «لم يدفعوا».</p>
+    <label style="font-size:13px">اسم الشهر الجديد:
+      <input type="text" id="rollover-new-label" placeholder="مثال: يناير 2027">
+    </label>
+    <div class="modal-actions">
+      <button class="btn btn-primary" onclick="confirmRollover()">تأكيد وبدء الشهر</button>
+      <button class="btn btn-secondary" onclick="closeRolloverModal()">إلغاء</button>
+    </div>
+  </div>
+</div>
+
 <!-- QR Modal -->
 <div id="qr-modal" class="modal hidden">
   <div class="modal-content">
@@ -323,6 +487,6 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<script src="app.js?v=4"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>
