@@ -12,8 +12,8 @@ const DEFAULT_STATE = {
   activeWheelStudent: 1,
   activeProfileId: 1,
   students: [
-    { id: 1, name: "أحمد محمد", group: 1, points: 185, hwDone: 9, hwTotal: 10, sumDone: 8, sumTotal: 10, streak: 5, purchases: [] },
-    { id: 2, name: "يوسف خالد", group: 1, points: 172, hwDone: 8, hwTotal: 10, sumDone: 7, sumTotal: 10, streak: 3, purchases: [] },
+    { id: 1, name: "محمود وجيه", group: 1, points: 185, hwDone: 9, hwTotal: 10, sumDone: 8, sumTotal: 10, streak: 5, purchases: [] },
+    { id: 2, name: "آدم حسن", group: 1, points: 172, hwDone: 8, hwTotal: 10, sumDone: 7, sumTotal: 10, streak: 3, purchases: [] },
     { id: 3, name: "محمد علي", group: 1, points: 160, hwDone: 7, hwTotal: 10, sumDone: 8, sumTotal: 10, streak: 2, purchases: [] },
     { id: 4, name: "عمر أشرف", group: 2, points: 151, hwDone: 9, hwTotal: 10, sumDone: 6, sumTotal: 10, streak: 4, purchases: [] },
     { id: 5, name: "زياد مصطفى", group: 2, points: 145, hwDone: 6, hwTotal: 10, sumDone: 7, sumTotal: 10, streak: 1, purchases: [] },
